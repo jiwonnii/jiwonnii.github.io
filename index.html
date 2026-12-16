@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="강지원의 웹 인증 보안 연구, CTF 플랫폼 개발과 보안 교육 포트폴리오. 일곱 활동의 담당 범위와 결과물을 소개합니다.">
+  <title>강지원 | 웹 보안 연구 포트폴리오</title>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/portfolio.css">
+  <script defer src="assets/vendor/bootstrap.bundle.min.js"></script>
+  <script defer src="assets/portfolio.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="shell masthead">
+  <a class="signature" href="#top" aria-label="강지원 포트폴리오 처음"><i aria-hidden="true">j.</i> jiwonnii</a>
+  <nav aria-label="주요 메뉴"><a href="#research">보안 연구</a><a href="#work">프로젝트</a><a class="github" href="https://github.com/jiwonnii">GitHub</a></nav>
+</header>
+<main id="main">
+  <section class="shell hero" aria-labelledby="name">
+    <div class="intro"><p class="kicker">웹 보안 연구 · 백엔드 개발</p>
+    <h1 id="name">강지원<span>.</span></h1>
+    <p class="school">명지대학교 정보통신공학과</p>
+    <p class="statement">웹 서비스가 사용자를 인증하는 과정을 연구합니다.<br class="wide"> 보안 대회의 채점 기능을 만들고, 웹 보안을 가르칩니다.</p>
+    <a class="primary-action" href="#research">대표 연구 보기</a></div>
+    <div class="print-cover"><img src="assets/identity.webp" alt="" width="920" height="720"><span class="cover-caption" lang="en">Identity studies</span></div>
+  </section>
+  <section class="shell area" id="research" aria-labelledby="research-title">
+    <div class="section-head"><div><p class="kicker">Selected research</p><h2 id="research-title">대표 보안 연구</h2></div></div>
+    <div class="row g-4">
+      <article class="col-md-6"><a class="feature case-link" href="cases/steam.html" data-case="steam">
+        <div class="feature-img"><img src="assets/qr.webp" width="840" height="435" alt="" loading="lazy"></div>
+        <div class="card-copy"><p class="meta">팀 최종보고서 · 연구 발표 <span>· 2026.05</span></p><h3>Steam QR 로그인 분석</h3><p>네 서비스의 QR 로그인 방어 방식을 비교한 연구에서 Steam의 인증 흐름을 분석했습니다.</p><span class="read">연구 요약 보기</span></div></a></article>
+      <article class="col-md-6"><a class="feature case-link" href="cases/hspace.html" data-case="hspace">
+        <div class="feature-img"><img src="assets/report.webp" width="840" height="435" alt="" loading="lazy"></div>
+        <div class="card-copy"><p class="meta">개인 분석서 · 팀 결과보고서 <span>· 2026</span></p><h3>HSPACEMall 모의 보안 점검</h3><p>동아리 연합 점검에서 웹 서비스의 보안 이슈를 분석하고 개인 분석서와 팀 결과보고서로 정리했습니다.</p><span class="read">연구 요약 보기</span></div></a></article>
+    </div>
+  </section>
+  <section class="work-band" id="work" aria-labelledby="work-title"><div class="shell area">
+    <div class="section-head"><div><p class="kicker">Development &amp; education</p><h2 id="work-title">개발과 교육</h2></div>
+    <div class="filter" hidden role="group" aria-label="활동 분야 선택"><button type="button" aria-pressed="true" data-group="전체">전체</button><button type="button" aria-pressed="false" data-group="개발">개발</button><button type="button" aria-pressed="false" data-group="교육·출제">교육·출제</button></div></div>
+    <div class="work-list">
+      <article class="entry" data-category="개발"><a class="case-link entry-link" data-case="msg" href="cases/msg.html">
+        <div><p class="meta">백엔드 · API 명세</p><h3>MSG CTF 대회 플랫폼</h3></div><p>참가자 보드와 보상, 거점 점령전의 채점과 팀 토큰 처리를 담당했습니다.</p><span class="read">활동 보기</span></a></article>
+      <article class="entry" data-category="교육·출제"><a class="case-link entry-link" data-case="mju" href="cases/mju.html">
+        <div><p class="meta">MJU CTF · 웹 문제</p><h3>The Hidden MT Menu</h3></div><p>교내 MJU CTF에 웹 문제를 출제하고 참가자용 힌트와 운영진용 풀이 문서를 작성했습니다.</p><span class="read">활동 보기</span></a></article>
+      <article class="entry" data-category="교육·출제"><a class="case-link entry-link" data-case="mentor" href="cases/mentor.html">
+        <div><p class="meta">MJSEC · 학습부장</p><h3>MJSEC 웹해킹 멘토링</h3></div><p>학습부장과 멘토를 맡아 입문자가 웹의 기본 동작부터 익힐 수 있도록 수업을 운영했습니다.</p><span class="read">활동 보기</span></a></article>
+      <article class="entry" data-category="개발"><a class="case-link entry-link" data-case="walk" href="cases/walk.html">
+        <div><p class="meta">중앙해커톤 · API 연동</p><h3>산책하개</h3></div><p>대기질 API가 멈춰도 반려견 산책 추천을 이어가도록 예외 처리를 개선했습니다.</p><span class="read">활동 보기</span></a></article>
+      <article class="entry" data-category="개발"><a class="case-link entry-link" data-case="sync" href="cases/sync.html">
+        <div><p class="meta">명지톤 · AI 기능</p><h3>Sync.day</h3></div><p>서로 다른 캠퍼스 학생들의 하루에서 특징을 추출하고, 두 사람의 닮은 점을 문장으로 설명했습니다.</p><span class="read">활동 보기</span></a></article>
+    </div><p class="visually-hidden" aria-live="polite" id="status"></p>
+  </div></section>
+</main>
+<footer class="shell"><span>강지원 <small>· 2026</small></span><a href="https://github.com/jiwonnii">GitHub @jiwonnii</a></footer>
+<div class="modal" id="case-modal" tabindex="-1" aria-labelledby="case-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg"><div class="modal-content">
+    <div class="modal-tools"><button type="button" class="close-case" data-bs-dismiss="modal" aria-label="상세 보기 닫기">닫기</button></div>
+    <div class="modal-body" id="case-body"></div>
+  </div></div>
+</div>
+</body></html>
+
