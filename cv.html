@@ -3,29 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="강지원의 웹 보안 연구, 백엔드 개발, 멘토링 및 출제 활동 이력서">
-  <title>강지원 · CV</title>
+  <meta name="description" content="강지원의 웹 보안 이력서. 학력, 프로젝트별 기여, 보안 교육과 공개 작업물.">
+  <title>강지원 · 웹 보안 CV</title>
   <link rel="stylesheet" href="assets/portfolio.css">
 </head>
 <body class="cv-page">
 <main class="cv-sheet">
-  <nav class="cv-nav" aria-label="CV 메뉴"><a href="index.html">포트폴리오 홈</a><button type="button" onclick="window.print()">인쇄 / PDF 저장</button></nav>
-  <header class="cv-header"><p class="kicker">Curriculum vitae</p><h1>강지원</h1>
-    <p class="cv-major">명지대학교 정보통신공학과</p>
-    <p>웹 인증 보안을 연구하고 보안 대회의 백엔드를 개발합니다. 동아리에서는 웹 보안 기초를 가르치고, 참가자가 직접 풀 웹 문제를 만들었습니다.</p>
-    <a href="https://github.com/jiwonnii">github.com/jiwonnii</a>
+  <nav class="cv-nav" aria-label="이력서 메뉴"><a href="index.html">포트폴리오 홈</a><div><a href="cv.pdf" download="강지원_CV.pdf">PDF 다운로드</a><button type="button" onclick="window.print()">인쇄</button></div></nav>
+  <header class="cv-header">
+    <p class="kicker">웹 보안 · 백엔드 개발</p><h1>강지원</h1>
+    <p class="cv-intro">CTF 플랫폼의 인증 코드를 수정하고 웹 서비스의 접근 권한을 점검했습니다.<br>명지대학교 보안 동아리 MJSEC에서는 웹 보안 입문 수업을 운영했습니다.</p>
+    <div class="cv-contacts"><a href="https://jiwonnii.github.io/">jiwonnii.github.io</a><a href="https://github.com/jiwonnii">GitHub</a><a href="https://www.linkedin.com/in/지원-강-721a38456/">LinkedIn</a></div>
   </header>
-  <section><h2>웹 보안 연구</h2>
-    <article><p class="meta">2026 · 동아리 연합 모의 점검</p><h3><a href="cases/hspace.html">HSPACEMall</a></h3><p>웹 서비스 점검 결과를 개인 분석서로 작성하고 팀 최종보고서 정리에 참여했습니다.</p></article>
+  <section aria-labelledby="education"><h2 id="education">학력</h2><article><h3>명지대학교 정보통신공학과</h3><p>학부 재학</p></article></section>
+  <section aria-labelledby="skills"><h2 id="skills">보유 역량</h2>
+    <div class="cv-skills"><p><strong>웹 보안</strong> · 객체 접근 권한 점검, 토큰 발급·검증, 회귀 테스트</p>
+      <p><strong>백엔드</strong> · API 명세 작성, 외부 API 연동과 장애 처리</p></div>
   </section>
-  <section><h2>개발 프로젝트</h2>
-    <article><p class="meta">2026 · CTF 플랫폼 백엔드</p><h3><a href="cases/msg.html">MSG CTF</a></h3><p>참가자 보드와 보상, 거점 점령전 채점과 문제별 팀 토큰 처리를 담당했습니다. <a href="https://github.com/MSG-CTF/msg-backend/pull/204">팀 토큰 변경 PR</a></p></article>
-    <article><p class="meta">2026.07~08 · 멋쟁이사자처럼 중앙해커톤</p><h3><a href="cases/walk.html">산책하개</a></h3><p>외부 대기질 API 장애가 산책 추천 전체에 영향을 주던 문제와 보행 경로 요청 설정을 수정했습니다. <a href="https://github.com/jiwonnii/dakgangjeong/commit/b67072935cca90fed2cf3dc278f2b091229c465c">예외 처리 커밋</a></p></article>
-    <article><p class="meta">2026 · 명지톤</p><h3><a href="cases/sync.html">Sync.day</a></h3><p>사용자의 하루에서 특징을 추출하고, 두 사람의 일상이 어떤 점에서 닮았는지 문장으로 설명하는 AI 기능을 맡았습니다.</p></article>
+  <section aria-labelledby="security"><h2 id="security">보안 프로젝트</h2>
+    <article><p class="meta">2026 · 대회 플랫폼 백엔드</p><h3>MSG CTF</h3>
+      <p>참가자 보드·보상과 거점 점령전 채점을 개발하고 API 명세를 작성했습니다. 팀 공용 토큰이 다른 문제에서도 통과하던 동작을 수정해, 발급된 문제에서만 유효하도록 제한했습니다. 같은 문제의 토큰은 허용하고 다른 문제의 토큰은 거부하는 테스트를 추가했습니다.</p>
+      <p class="cv-proof"><a href="https://github.com/MSG-CTF/msg-backend/pull/204">2026.10 · 코드와 테스트 (PR #204)</a></p></article>
+    <article><p class="meta">2026 · 동아리 연합 모의 보안 점검</p><h3>HSPACEMall</h3>
+      <p>주문 조회 기능에서 요청자의 객체 접근 권한을 점검했습니다. 확인한 문제를 6쪽 개인 분석서에 기록하고, 팀원들과 10팀 최종보고서를 정리했습니다.</p>
+      <p class="cv-proof"><a href="https://jiwonnii.github.io/cases/hspace.html">공개 점검 요약</a></p></article>
   </section>
-  <section><h2>교육과 출제</h2>
-    <article><p class="meta">2026 · MJSEC 학습부장</p><h3><a href="cases/mentor.html">웹해킹 기초 멘토링</a></h3><p>입문자를 대상으로 클라이언트와 서버의 역할부터 XSS·CSRF까지 웹 보안 기초 수업을 운영했습니다.</p></article>
-    <article><p class="meta">2026.05 · MJU CTF</p><h3><a href="cases/mju.html">The Hidden MT Menu</a></h3><p>교내 대회의 웹 문제를 구현하고 참가자용 설명·힌트와 운영진용 풀이 문서를 작성했습니다.</p></article>
+  <section aria-labelledby="development"><h2 id="development">개발 프로젝트</h2>
+    <article><p class="meta">2026.07–08 · 멋쟁이사자처럼 중앙해커톤</p><h3>산책하개</h3>
+      <p>대기질 API가 중단돼도 산책 추천이 계속되도록 예외 처리를 개선했습니다. GraphHopper 클라우드에 맞게 보행 경로 요청 설정도 수정했습니다. <a href="https://github.com/jiwonnii/dakgangjeong/commit/b67072935cca90fed2cf3dc278f2b091229c465c">수정 커밋</a></p></article>
+    <article><p class="meta">2026 · 명지톤</p><h3>Sync.day</h3>
+      <p>두 캠퍼스 학생의 일상 사진에서 장소·시간대·분위기 등의 특징을 추출하고, 두 사람의 공통점을 문장으로 설명하는 기능을 맡았습니다. <a href="https://jiwonnii.github.io/cases/sync.html">담당 기능</a></p></article>
+  </section>
+  <section aria-labelledby="teaching"><h2 id="teaching">교육·출제</h2>
+    <article><p class="meta">2026 · MJSEC 학습부장</p><h3>웹 보안 입문 멘토</h3><p>입문자에게 HTTP 요청과 응답을 설명하고 XSS와 CSRF를 다루는 수업을 운영했습니다.</p></article>
+    <article><p class="meta">2026.05 · MJU CTF</p><h3>The Hidden MT Menu</h3><p>웹 문제를 구현하고 참가자용 힌트와 운영진용 풀이 문서를 작성했습니다. <a href="https://jiwonnii.github.io/cases/mju.html">출제 기록</a></p></article>
   </section>
 </main>
-</body></html>
+</body>
+</html>
