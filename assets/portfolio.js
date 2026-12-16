@@ -37,6 +37,9 @@ if (window.bootstrap && ["https:", "http:"].includes(location.protocol)) {
       const content = page.querySelector("main article");
       if (!content) throw new Error("Missing case content");
       if (id !== requestId) return;
+      for (const image of content.querySelectorAll("img[src]")) {
+        image.src = new URL(image.getAttribute("src"), response.url).href;
+      }
       body.replaceChildren(content);
       opener = link;
       modal.show(link);

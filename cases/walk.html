@@ -1,1 +1,21 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>산책하개 | 강지원</title><link rel="stylesheet" href="../assets/portfolio.css"></head><body><main class="standalone"><a class="back" href="../index.html#work">포트폴리오로 돌아가기</a><article><p class="kicker">개발 · 2026.07–08</p><h1 id="case-title">산책하개</h1><p class="case-summary">대기질 API가 멈춰도 반려견 산책 추천을 이어가도록 예외 처리를 개선했습니다.</p><dl class="case-notes"><dt>활동 배경</dt><dd>멋쟁이사자처럼 중앙해커톤에서 닭강정 팀으로 반려견 산책 경로 추천 서비스를 개발했습니다.</dd><dt>내가 맡은 일</dt><dd>외부 대기질 API의 장애가 추천 전체로 이어지던 문제를 수정했습니다. GraphHopper 클라우드에서 사용할 보행 경로 요청 설정도 조정했습니다.</dd><dt>결과물</dt><dd>대기질 데이터를 받지 못한 상황에서도 추천 흐름을 이어가게 했습니다. 관련 프로젝트 코드는 공개 저장소에서 확인할 수 있습니다.</dd></dl><a class="primary-action" href="https://github.com/jiwonnii/dakgangjeong">공개 저장소 보기</a><p class="case-proof"><a href="https://github.com/jiwonnii/dakgangjeong/commit/b67072935cca90fed2cf3dc278f2b091229c465c">대기질 API 장애 처리 커밋</a></p></article></main></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>산책하개 | 강지원</title>
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body><main class="standalone">
+  <a class="back" href="../index.html#work">포트폴리오로 돌아가기</a>
+  <article class="case-story">
+    <p class="meta">멋쟁이사자처럼 중앙해커톤 <time>2026년 7월부터 8월</time></p>
+    <h1 id="case-title">산책하개</h1>
+    <p class="case-summary">반려견과 어디로, 얼마나 오래 걸을지 추천하는 서비스입니다. 닭강정 팀에서 날씨와 대기질 데이터를 받아 산책 시간과 주의사항을 계산하는 부분을 수정했습니다.</p>
+    <h2>측정소가 응답하지 않는 날</h2><p>날씨와 대기질을 함께 요청하던 코드에서는 에어코리아가 시간 안에 응답하지 않으면 두 결과를 기다리던 계산 전체가 멈췄습니다. 날씨 응답은 이미 있어도 보호자가 추천을 받을 수 없었습니다.</p>
+<figure class="code-excerpt"><pre><code>getAirQualitySnapshot(origin.lat, origin.lon)
+  .catch(() =&gt; null)</code></pre><figcaption><a href="https://github.com/jiwonnii/dakgangjeong/commit/b67072935cca90fed2cf3dc278f2b091229c465c">커밋 b670729</a>에서 대기질 조회 실패를 처리한 부분.</figcaption></figure>
+<p>대기질 조회가 실패하면 날씨 데이터로 산책 시간 계산을 이어가게 했습니다. 이때 미세먼지 경고는 빠집니다. 그래서 경고가 없는 화면만으로는 공기가 좋은 날과 수치를 받지 못한 날을 구분하기 어렵습니다.</p>
+<p class="sources"><a href="https://github.com/jiwonnii/dakgangjeong">프로젝트 저장소</a></p>
+  </article>
+</main></body></html>
