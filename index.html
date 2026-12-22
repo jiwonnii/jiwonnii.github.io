@@ -123,10 +123,21 @@
       <div>
         <p class="meta">2026<span>동아리 연합 모의 보안 점검</span></p>
         <h3>HSPACEMall</h3>
-        <p>여러 보안 동아리가 함께 점검한 모의 쇼핑몰입니다. 로그인한 사용자가 주문 내역 화면에 접근할 수 있어도, 그 안에서 볼 수 있는 주문은 사람마다 다릅니다. 서버가 주문자와 현재 사용자를 대조하는지 점검하고, 결과를 6쪽 분량의 개인 분석서와 팀 보고서에 정리했습니다.</p>
-        <div class="links"><a href="assets/hspacemall-jiwon-kang.pdf">개인 보안 분석 보고서 (PDF)</a></div>
+        <p>여러 보안 동아리가 함께 모의 쇼핑몰을 점검했습니다. 저는 주문별 응답을 비교해 서버가 주문 소유자와 요청자를 대조하는지 살폈습니다. 팀은 주문 조회 권한 검사가 미흡한 점을 ‘중간’ 등급으로 분류했습니다.</p>
+        <p>10팀은 웹과 내부 서버에서 취약점 10건을 확인했습니다. 심각 5건, 높음 2건, 중간 1건, 낮음 2건입니다. 이 중 서버 측 템플릿 인젝션, 로그인 기능의 SQL 인젝션, 안전하지 않은 역직렬화를 먼저 해결하도록 권고했습니다.</p>
+        <div class="links">
+          <a href="assets/hspacemall-team-summary.pdf">10팀 최종 결과 요약 (PDF)</a>
+          <a href="assets/hspacemall-jiwon-kang.pdf">개인 보안 분석 보고서 (PDF)</a>
+          <a href="cases/hspace.html#team">취약점 10건과 개선 방향 보기</a>
+        </div>
       </div>
-      <figure class="report-preview"><a class="report-pages" href="assets/hspacemall-jiwon-kang.pdf"><img src="assets/hspacemall-page-1.png" width="595" height="841" alt="점검 범위와 정보 노출 확인 결과"><img src="assets/hspacemall-page-4.png" width="595" height="841" alt="주문 내역 화면과 조회 결과"></a><figcaption>공개용 편집본 6쪽 중 1쪽과 4쪽입니다. 계정 정보와 내부 주소 등은 삭제했습니다.</figcaption></figure>
+      <figure class="report-preview">
+        <div class="report-pages">
+          <a href="assets/hspacemall-team-summary.pdf"><img src="assets/hspacemall-team.png" width="595" height="841" alt="10팀 최종 결과 요약 PDF 열기"></a>
+          <a href="assets/hspacemall-jiwon-kang.pdf"><img src="assets/hspacemall-page-4.png" width="595" height="841" alt="주문 내역을 점검한 개인 분석 보고서 PDF 열기"></a>
+        </div>
+        <figcaption>왼쪽은 10팀 최종 결과 요약, 오른쪽은 주문 내역을 비교한 개인 분석서 4쪽입니다.</figcaption>
+      </figure>
     </article>
     <article id="mentor" class="pair">
       <div>

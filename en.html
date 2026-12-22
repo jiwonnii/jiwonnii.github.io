@@ -123,10 +123,21 @@
       <div>
         <p class="meta">2026<span>Joint security assessment</span></p>
         <h3>HSPACEMall</h3>
-        <p>Several security clubs assessed a practice storefront. I checked whether the server verified that an order belonged to the signed-in shopper before disclosing it. I wrote a six-page analysis and helped compile the team report.</p>
-        <div class="links"><a href="assets/hspacemall-jiwon-kang.pdf">Individual security assessment (PDF, Korean)</a></div>
+        <p>Several security clubs assessed a practice storefront. I compared responses for different orders to check whether shoppers could view only their own purchases. Our team rated the missing ownership check as a medium-severity issue.</p>
+        <p>Our team identified 10 issues across the web application and internal servers. We rated five critical, two high, one medium and two low. We recommended addressing server-side template injection, SQL injection in the login form and unsafe deserialization first.</p>
+        <div class="links">
+          <a href="assets/hspacemall-team-summary.pdf">Team summary (PDF)</a>
+          <a href="assets/hspacemall-jiwon-kang.pdf">My assessment (PDF)</a>
+          <a href="cases/hspace.html#team">All 10 findings (Korean)</a>
+        </div>
       </div>
-      <figure class="report-preview"><a class="report-pages" href="assets/hspacemall-jiwon-kang.pdf"><img src="assets/hspacemall-page-1.png" width="595" height="841" alt="Scope of the assessment"><img src="assets/hspacemall-page-4.png" width="595" height="841" alt="Order history and findings"></a><figcaption>Pages 1 and 4 of the six-page report. Sensitive details have been removed.</figcaption></figure>
+      <figure class="report-preview">
+        <div class="report-pages">
+          <a href="assets/hspacemall-team-summary.pdf"><img src="assets/hspacemall-team.png" width="595" height="841" alt="Team report summary (PDF, Korean)"></a>
+          <a href="assets/hspacemall-jiwon-kang.pdf"><img src="assets/hspacemall-page-4.png" width="595" height="841" alt="Order history on page 4 of my assessment (PDF, Korean)"></a>
+        </div>
+        <figcaption>Team findings on the left and page 4 of my assessment on the right. Both PDFs are in Korean.</figcaption>
+      </figure>
     </article>
     <article id="mentor" class="pair">
       <div>

@@ -92,7 +92,7 @@ td:last-child { color: var(--accent); font-weight: 745; }
   background: #edf2f5;
 }
 .report-pages img { box-shadow: 0 .25rem .85rem #17314817; }
-.report-pages:hover img { box-shadow: 0 .3rem 1rem #17314830; }
+.report-pages a:hover img { box-shadow: 0 .3rem 1rem #17314830; }
 footer { padding-bottom: 2.8rem; font-weight: 560; }
 @media (max-width: 850px) {
   .wrap { width: min(89%,650px); }

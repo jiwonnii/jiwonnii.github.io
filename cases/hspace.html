@@ -3,20 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HSPACEMall 주문 조회 권한 점검 | 강지원</title>
+  <title>HSPACEMall 보안 점검 결과 | 강지원</title>
   <link rel="stylesheet" href="../assets/portfolio.css">
 </head>
 <body><main class="standalone">
   <a class="back" href="../index.html#hspace">포트폴리오로 돌아가기</a>
   <article class="case-story">
     <p class="meta">HSPACEMall 동아리 연합 점검 <time>2026년</time></p>
-    <h1 id="case-title">HSPACEMall 주문 조회 권한 점검</h1>
+    <h1 id="case-title">HSPACEMall 보안 점검 결과</h1>
 
-    <p class="case-summary">HSPACEMall은 여러 보안 동아리가 함께 점검한 모의 쇼핑몰입니다. 저는 로그인한 사용자가 주문 내역을 열 때 서버가 어떤 정보를 보여 주는지 살폈습니다.</p>
-    <p><strong><a href="../assets/hspacemall-jiwon-kang.pdf">개인 보안 분석 보고서 (PDF)</a></strong></p>
-    <figure class="report-preview"><a class="report-pages" href="../assets/hspacemall-jiwon-kang.pdf"><img src="../assets/hspacemall-page-1.png" width="595" height="841" alt="점검 범위와 정보 노출 확인 결과"><img src="../assets/hspacemall-page-4.png" width="595" height="841" alt="주문 내역 화면과 조회 결과"></a><figcaption>공개용 편집본 6쪽 중 1쪽과 4쪽입니다. 계정 정보와 내부 주소 등은 삭제했습니다.</figcaption></figure>
-    <h2>주문 내역에서 확인한 차이</h2>
-    <p>로그인한 사용자가 자신의 주문만 볼 수 있는지 확인하기 위해 주문별 응답을 비교했습니다. 노트북과 헤드폰 주문에는 각각 상품명과 금액이 표시됐지만, 다른 응답에서는 상품 정보 대신 실습용 플래그가 나왔습니다.</p>
-    <p>개인 분석서 4쪽에 두 주문의 화면과 확인 결과를 정리했습니다. 팀 최종 보고서에는 다른 팀원들의 점검 결과와 함께 이 사례를 담았습니다.</p>
+    <p class="case-summary">여러 보안 동아리가 함께 모의 쇼핑몰을 점검했습니다. 저는 주문별 응답을 비교해 서버가 주문 소유자와 요청자를 대조하는지 살폈습니다. 팀은 주문 조회 권한 검사가 미흡한 점을 ‘중간’ 등급으로 분류했습니다.</p>
+    <p><strong><a href="../assets/hspacemall-team-summary.pdf">10팀 최종 결과 요약 (PDF)</a>　<a href="../assets/hspacemall-jiwon-kang.pdf">개인 보안 분석 보고서 (PDF)</a></strong></p>
+    <figure class="report-preview">
+        <div class="report-pages">
+          <a href="../assets/hspacemall-team-summary.pdf"><img src="../assets/hspacemall-team.png" width="595" height="841" alt="10팀 최종 결과 요약 PDF 열기"></a>
+          <a href="../assets/hspacemall-jiwon-kang.pdf"><img src="../assets/hspacemall-page-4.png" width="595" height="841" alt="주문 내역을 점검한 개인 분석 보고서 PDF 열기"></a>
+        </div>
+        <figcaption>왼쪽은 10팀 최종 결과 요약, 오른쪽은 주문 내역을 비교한 개인 분석서 4쪽입니다.</figcaption>
+      </figure>
+    <h2>제가 맡은 주문 조회 점검</h2>
+    <p>노트북과 헤드폰 주문에는 각각 상품명과 금액이 표시됐습니다. 그런데 다른 주문을 조회하자 상품 정보 대신 실습용 플래그가 나왔습니다. 이 차이를 개인 분석서 4쪽에 기록했습니다.</p>
+    <p>팀은 주문을 보여 주기 전에 서버가 요청자와 주문 소유자를 대조하도록 권고했습니다.</p>
+    <h2 id="team">10팀이 확인한 취약점 10건</h2>
+    <p>팀은 모의 쇼핑몰의 웹 애플리케이션과 내부 서버를 함께 점검했습니다. 최종 보고서에서 심각 5건, 높음 2건, 중간 1건, 낮음 2건으로 분류했습니다.</p>
+    <h2>먼저 조치할 세 가지</h2>
+    <p>심각 등급 5건 중 서버 측 템플릿 인젝션, 로그인 기능의 SQL 인젝션, 안전하지 않은 역직렬화를 우선 조치 대상으로 꼽았습니다. 웹에서 발생한 문제가 서버의 과도한 권한과 맞물리면 내부 시스템까지 영향을 받을 수 있어, 팀은 서버의 권한 설정도 함께 검토하도록 권고했습니다.</p>
+    <figure>
+      <table class="results team-results" aria-label="10팀 최종 보고서의 등급별 점검 결과와 개선 방향">
+        <thead><tr><th scope="col">등급</th><th scope="col">확인한 문제</th><th scope="col">개선 방향</th></tr></thead>
+        <tbody>
+        <tr><td>심각</td><th scope="row">자바스크립트에 포함된 인증 정보</th><td>인증 정보를 제거하고 노출된 값은 교체합니다.</td></tr>
+        <tr><td>심각</td><th scope="row">서버 측 템플릿 인젝션(SSTI)</th><td>사용자 입력을 템플릿 코드와 분리합니다.</td></tr>
+        <tr><td>심각</td><th scope="row">로그인 기능의 SQL 인젝션</th><td>SQL 문과 입력값을 분리해 처리합니다.</td></tr>
+        <tr><td>심각</td><th scope="row">안전하지 않은 Pickle 역직렬화</th><td>외부 데이터는 허용한 형식과 값만 읽습니다.</td></tr>
+        <tr><td>심각</td><th scope="row">웹 서버의 과도한 sudo 권한</th><td>서버 계정의 관리자 권한을 최소화합니다.</td></tr>
+        <tr><td>높음</td><th scope="row">서비스 비밀 키가 코드에 포함됨</th><td>비밀 키를 별도로 관리하고 노출된 키를 교체합니다.</td></tr>
+        <tr><td>높음</td><th scope="row">리눅스 프로세스의 과도한 권한</th><td>프로세스에 필요한 권한만 남깁니다.</td></tr>
+        <tr><td>중간</td><th scope="row">주문별 조회 권한 검사 미흡(IDOR)</th><td>요청자와 주문 소유자를 서버에서 대조합니다.</td></tr>
+        <tr><td>낮음</td><th scope="row">HTML 주석에 남은 정보</th><td>배포용 문서에서 개발 메모를 삭제합니다.</td></tr>
+        <tr><td>낮음</td><th scope="row">검색 로봇 설정에 노출된 경로</th><td>내부 페이지의 접근 권한을 서버에서 확인합니다.</td></tr>
+        </tbody>
+      </table>
+      <figcaption>2026년 3월 동아리 연합 모의 점검에서 10팀이 작성한 최종 보고서를 바탕으로 정리했습니다. 개선 방향은 점검 당시 팀의 권고 사항입니다.</figcaption>
+    </figure>
   </article>
 </main></body></html>
