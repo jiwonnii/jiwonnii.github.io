@@ -1,50 +1,44 @@
-const filters = document.querySelector(".filter");
-const entries = Array.from(document.querySelectorAll(".entry"));
-filters.hidden = false;
-filters.addEventListener("click", (event) => {
-  const button = event.target.closest("button[data-group]");
-  if (!button) return;
-  for (const option of filters.querySelectorAll("button")) {
-    option.setAttribute("aria-pressed", String(option === button));
-  }
-  const group = button.dataset.group;
-  for (const entry of entries) {
-    entry.hidden = group !== "전체" && entry.dataset.category !== group;
-  }
-  const count = entries.filter(entry => !entry.hidden).length;
-  document.getElementById("status").textContent = group + " 활동 " + count + "개";
-});
+const choices = Array.from(document.querySelectorAll(".choices a"));
+const panels = Array.from(document.querySelectorAll(".project"));
+const ids = panels.map(panel => panel.id);
+const languageLinks = document.querySelectorAll(".locale a");
 
-// The same case pages work as direct links, offline files and modal content.
-if (window.bootstrap && ["https:", "http:"].includes(location.protocol)) {
-  const element = document.getElementById("case-modal");
-  const body = document.getElementById("case-body");
-  const modal = bootstrap.Modal.getOrCreateInstance(element);
-  let opener;
-  let requestId = 0;
+function selectProject(id) {
+  for (const panel of panels) panel.hidden = panel.id !== id;
+  for (const link of choices) {
+    if (link.hash === "#" + id) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  }
+}
 
-  element.addEventListener("hidden.bs.modal", () => opener?.focus());
-  document.addEventListener("click", async (event) => {
-    const link = event.target.closest("a.case-link");
-    if (!link || event.defaultPrevented || event.button !== 0 ||
-        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const id = ++requestId;
-    try {
-      const response = await fetch(link.href);
-      if (!response.ok) throw new Error("Case page unavailable");
-      const page = new DOMParser().parseFromString(await response.text(), "text/html");
-      const content = page.querySelector("main article");
-      if (!content) throw new Error("Missing case content");
-      if (id !== requestId) return;
-      for (const image of content.querySelectorAll("img[src]")) {
-        image.src = new URL(image.getAttribute("src"), response.url).href;
-      }
-      body.replaceChildren(content);
-      opener = link;
-      modal.show(link);
-    } catch {
-      if (id === requestId) location.assign(link.href);
-    }
-  });
+function followLocation() {
+  const id = location.hash.slice(1);
+  const project = ids.includes(id) ? id : "msg";
+  selectProject(project);
+  for (const link of languageLinks) link.hash = location.hash;
+  if (ids.includes(id) || id === "work") {
+    document.getElementById("projects").scrollIntoView();
+  } else if (id === "research") {
+    document.getElementById("activities").scrollIntoView();
+  }
+}
+
+choices.forEach(link => link.addEventListener("click", event => {
+  if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
+  const hash = link.hash;
+  if (location.hash !== hash) {
+    try { history.pushState(null, "", hash); }
+    catch { location.hash = hash; }
+  }
+  selectProject(hash.slice(1));
+  for (const languageLink of languageLinks) languageLink.hash = hash;
+}));
+window.addEventListener("hashchange", followLocation);
+followLocation();
+
+if (location.protocol === "file:") {
+  const localReports = document.createElement("script");
+  localReports.src = "../local-reports.js";
+  document.head.append(localReports);
 }

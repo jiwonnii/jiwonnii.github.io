@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>주문을 요청한 사람과 주문의 주인 | 강지원</title>
+  <title>HSPACEMall 주문 조회 권한 점검 | 강지원</title>
   <link rel="stylesheet" href="../assets/portfolio.css">
 </head>
 <body><main class="standalone">
-  <a class="back" href="../index.html#research">포트폴리오로 돌아가기</a>
+  <a class="back" href="../index.html#hspace">포트폴리오로 돌아가기</a>
   <article class="case-story">
     <p class="meta">HSPACEMall 동아리 연합 점검 <time>2026년</time></p>
-    <h1 id="case-title">주문을 요청한 사람과 주문의 주인</h1>
-    <p class="case-summary">HSPACEMall은 보안 동아리들이 함께 점검한 모의 쇼핑몰입니다. 저는 이용자가 주문 정보를 열어보는 기능을 살폈습니다.</p>
-    <h2>주문 한 건을 기준으로 본 이유</h2><p>로그인은 누가 접속했는지 알려줍니다. 주문 화면에는 질문이 하나 더 남습니다. 지금 보여줄 주문이 이 사람의 것인지 서버가 확인하는가? 이 기준으로 주문 조회 권한 문제를 분석했습니다.</p>
-<figure class="excerpt"><img src="../assets/order-report.webp" alt="개인 분석서의 항목 제목, 부적절한 직접 객체 참조 취약점"><figcaption>제가 작성한 6쪽 개인 분석서의 3쪽에서 항목 제목을 발췌했습니다.</figcaption></figure>
-<p>개인 분석서에 관찰한 내용을 정리한 뒤, 팀원들의 점검 결과와 함께 10팀 최종보고서에 담았습니다.</p>
+    <h1 id="case-title">HSPACEMall 주문 조회 권한 점검</h1>
+
+    <p class="case-summary">HSPACEMall은 여러 보안 동아리가 함께 점검한 모의 쇼핑몰입니다. 저는 로그인한 사용자가 주문 내역을 열 때 서버가 어떤 정보를 보여 주는지 살폈습니다.</p>
+    <p><strong><a href="../assets/hspacemall-jiwon-kang.pdf">개인 보안 분석 보고서 (PDF)</a></strong></p>
+    <figure class="report-preview"><a class="report-pages" href="../assets/hspacemall-jiwon-kang.pdf"><img src="../assets/hspacemall-page-1.png" width="595" height="841" alt="점검 범위와 정보 노출 확인 결과"><img src="../assets/hspacemall-page-4.png" width="595" height="841" alt="주문 내역 화면과 조회 결과"></a><figcaption>공개용 편집본 6쪽 중 1쪽과 4쪽입니다. 계정 정보와 내부 주소 등은 삭제했습니다.</figcaption></figure>
+    <h2>주문 내역에서 확인한 차이</h2>
+    <p>로그인한 사용자가 자신의 주문만 볼 수 있는지 확인하기 위해 주문별 응답을 비교했습니다. 노트북과 헤드폰 주문에는 각각 상품명과 금액이 표시됐지만, 다른 응답에서는 상품 정보 대신 실습용 플래그가 나왔습니다.</p>
+    <p>개인 분석서 4쪽에 두 주문의 화면과 확인 결과를 정리했습니다. 팀 최종 보고서에는 다른 팀원들의 점검 결과와 함께 이 사례를 담았습니다.</p>
   </article>
 </main></body></html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jiwon Kang’s backend engineering and web security projects at Myongji University, including the MSG CTF board and scoring APIs.">
+  <title>Jiwon Kang | Backend Development and Web Security</title>
+  <link rel="alternate" hreflang="ko" href="index.html">
+  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="stylesheet" href="assets/home.css">
+  <script defer src="assets/portfolio.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap header">
+  <a href="#top" class="brand">jiwonnii</a>
+  <nav aria-label="Main menu">
+    <a href="#projects">Projects</a>
+    <a href="#activities">Security & teaching</a>
+    <a href="cv.html">CV</a>
+  </nav>
+  <div class="locale"><a lang="ko" href="index.html">KO</a><a lang="en" href="en.html" aria-current="page">EN</a></div>
+</header>
+<main id="main">
+  <section class="wrap hero" aria-labelledby="who">
+    <p class="role">Backend developer</p>
+    <h1 id="who">Jiwon Kang <span lang="ko">강지원</span></h1>
+    <p class="intro">I study web security at Myongji University. For MSG CTF, I built the board and reward APIs so a retry would never cost a team an extra die roll or pay out a second reward.</p>
+    <div class="contact links">
+      <a href="https://github.com/jiwonnii">GitHub</a>
+      <a href="https://www.linkedin.com/in/지원-강-721a38456/">LinkedIn</a>
+      <a href="cv.pdf" download="Jiwon_Kang_CV.pdf">Download CV (PDF)</a>
+    </div>
+  </section>
+  <section id="projects" class="wrap" aria-labelledby="work-title">
+    <div class="section-top">
+      <h2 id="work-title">Selected projects</h2>
+      <nav class="choices" aria-label="Choose a project">
+        <a href="#msg">MSG CTF</a>
+        <a href="#walk">Sanchaekhagae</a>
+        <a href="#sync">Sync.day</a>
+      </nav>
+    </div>
+    <article id="msg" class="project">
+      <div class="pair">
+        <div>
+          <p class="meta">Nov 8, 2026<span>Backend developer</span></p>
+          <h3>MSG CTF 2026</h3>
+          <p>75 teams of two competed for 12 hours. Players rolled dice to move around a board and solved security challenges to earn points and rewards.</p>
+          <p>I built the Django APIs for team board state, die rolls and rewards. I also implemented division scoring for the six King of the Hill (KOTH) challenges.</p>
+          <div class="links"><a href="https://msg-ctf.github.io/">Event archive</a><a href="https://msg-ctf.github.io/platform.html#contributors">Team roles</a><a href="https://github.com/MSG-CTF/msg-backend">Backend repository</a></div>
+        </div>
+        <figure>
+          <div class="gallery">
+            <a class="zoom" href="assets/msg-poster.png" data-original="poster"><img src="assets/msg-poster.png" width="622" height="900" alt="MSG CTF 2026 poster"></a>
+            <div><a class="zoom" href="assets/msg-board.png" data-original="board"><img src="assets/msg-board.png" width="696" height="705" alt="Participant board with dice and a team piece"></a>
+            <a class="zoom" href="assets/msg-koth.webp"><img src="assets/msg-koth.webp" width="1164" height="528" alt="Map of the six KOTH challenges"></a></div>
+          </div>
+          <figcaption class="links"><a href="assets/msg-poster.png" data-original="poster">Poster</a><a href="https://msg-ctf.github.io/platform.html#platform">Board demo</a><a href="https://msg-ctf.github.io/#photos">Event photos</a></figcaption>
+        </figure>
+      </div>
+      <section class="engineering" aria-label="Backend implementation and testing">
+        <div class="metrics">
+          <div>
+            <h4>Faster board reads</h4>
+            <p>Even a request to read a team’s position locked its board state. I limited row locks to initialization and dice replenishment, then combined the checks for completed challenges and available cards.</p>
+            <p>In a local test, we sent 1,000 simultaneous requests to each of three endpoints. All 3,000 requests succeeded.</p>
+          </div>
+          <figure>
+            <table>
+              <caption>95th percentile response time</caption>
+              <thead><tr><th scope="col">Endpoint</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Team board</th><td>19.0 s</td><td>8.1 s</td></tr>
+                <tr><th scope="row">Current cell</th><td>10.0 s</td><td>5.1 s</td></tr>
+                <tr><th scope="row">Dice status</th><td>11.0 s</td><td>6.3 s</td></tr>
+              </tbody>
+            </table>
+            <figcaption>Local Docker environment, 2 vCPUs　<a href="https://github.com/MSG-CTF/msg-backend/pull/94">Test results</a></figcaption>
+          </figure>
+        </div>
+        <div class="decisions">
+          <div>
+            <h4>One roll, even after a retry</h4>
+            <p>If a player lost the connection just after a roll, a retry could consume another die. I stored the request key and first response in PostgreSQL so retries returned the same result after Redis expired the cached response. I also tested repeated answer submissions for duplicate rewards.</p>
+          </div>
+          <div>
+            <h4>Scoring by challenge and division</h4>
+            <p>A team token could be reused at a different site. I scoped each token to one team and one challenge. I ranked teams separately in the internal and external divisions and tested that a scoring interval could not pay out twice.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+    <article id="walk" class="project">
+      <div class="pair">
+        <div>
+          <p class="meta">Jul–Aug 2026<span>LikeLion Hackathon</span></p>
+          <h3>Sanchaekhagae</h3>
+          <p>Our team built a route planner for dog owners. Weather and air quality requests ran together. When the air quality API timed out, even the route recommendation failed.</p>
+          <p>I isolated the failing request in the TypeScript backend so the weather and dog profile could still determine walk duration. I also adapted walking route requests for GraphHopper Cloud.</p>
+          <p>A missing reading still looks like a day with clean air because neither triggers a warning. I would label missing readings explicitly in the next version.</p>
+          <div class="links"><a href="assets/walk-route.png" data-original="walk">Presentation slide</a><a data-original="walkGuide" hidden>Technical guide (PDF)</a><a href="https://github.com/jiwonnii/dakgangjeong/commit/b67072935cca90fed2cf3dc278f2b091229c465c">Code change</a></div>
+        </div>
+        <figure><a class="zoom" href="assets/walk-route.png" data-original="walk"><img src="assets/walk-route.png" width="1428" height="825" alt="Route selection from twelve candidates"></a><figcaption>The app narrows twelve candidates down to three routes.</figcaption></figure>
+      </div>
+    </article>
+    <article id="sync" class="project">
+      <div class="pair">
+        <div>
+          <p class="meta">2026<span>Myongji Hackathon</span></p>
+          <h3>Sync.day</h3>
+          <p>Students on two campuses share photos to find someone who spent the day in a similar way. A teammate calculated the similarity score. I used AI to identify places, times and moods in the photos and wrote the feature that turns common details into a conversation starter.</p>
+          <p>Our example mentioned watching a stray cat, but the card showed a dinner table. I would display the photos behind the explanation first so both students can see the connection.</p>
+          <div class="links"><a href="assets/sync-slide.png" data-original="syncPDF" data-label="Slides (PDF)">Slide</a><a data-original="syncPPT" hidden>Five-minute talk (PPTX)</a><a href="assets/sync-card.webp">Match card</a></div>
+        </div>
+        <figure><a class="zoom" href="assets/sync-slide.png" data-original="syncPDF" data-page="7"><img src="assets/sync-slide.png" width="1441" height="810" alt="Match score and conversation starter"></a><figcaption>Match result and AI explanation from slide seven.</figcaption></figure>
+      </div>
+    </article>
+  </section>
+  <section class="wrap activities" id="activities" aria-labelledby="security-title">
+    <h2 id="security-title">Web security and teaching</h2>
+    <article id="hspace" class="pair">
+      <div>
+        <p class="meta">2026<span>Joint security assessment</span></p>
+        <h3>HSPACEMall</h3>
+        <p>Several security clubs assessed a practice storefront. I checked whether the server verified that an order belonged to the signed-in shopper before disclosing it. I wrote a six-page analysis and helped compile the team report.</p>
+        <div class="links"><a href="assets/hspacemall-jiwon-kang.pdf">Individual security assessment (PDF, Korean)</a></div>
+      </div>
+      <figure class="report-preview"><a class="report-pages" href="assets/hspacemall-jiwon-kang.pdf"><img src="assets/hspacemall-page-1.png" width="595" height="841" alt="Scope of the assessment"><img src="assets/hspacemall-page-4.png" width="595" height="841" alt="Order history and findings"></a><figcaption>Pages 1 and 4 of the six-page report. Sensitive details have been removed.</figcaption></figure>
+    </article>
+    <article id="mentor" class="pair">
+      <div>
+        <p class="meta">2026<span>Myongji University security club</span></p>
+        <h3>MJSEC mentoring</h3>
+        <p>As education lead, I taught web security to new members. We used our university website to pair HTTP requests with the responses from the server. We later used that model to discuss cross-site scripting and cross-site request forgery.</p>
+        <div class="links"><a data-original="mentor" hidden>First lesson (PPTX)</a><a href="assets/mjsec-http.png">View diagram</a></div>
+      </div>
+      <figure><a class="zoom" href="assets/mjsec-http.png"><img src="assets/mjsec-http.png" width="1478" height="801" alt="HTTP requests and responses between client and server"></a><figcaption>Client and server diagram from slide five of the first lesson.</figcaption></figure>
+    </article>
+  </section>
+</main>
+<footer class="wrap"><a href="#top">Back to top</a><a href="cv.html">Curriculum vitae</a></footer>
+</body>
+</html>

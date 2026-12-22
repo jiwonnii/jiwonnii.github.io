@@ -3,17 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>웹 보안 첫 수업 | 강지원</title>
+  <title>MJSEC 웹 보안 첫 수업 | 강지원</title>
   <link rel="stylesheet" href="../assets/portfolio.css">
 </head>
 <body><main class="standalone">
-  <a class="back" href="../index.html#work">포트폴리오로 돌아가기</a>
+  <a class="back" href="../index.html#mentor">포트폴리오로 돌아가기</a>
   <article class="case-story">
     <p class="meta">명지대학교 보안 동아리 MJSEC <time>2026년</time></p>
-    <h1 id="case-title">웹 보안 첫 수업</h1>
-    <p class="case-summary">학습부장과 멘토로서 웹 보안을 처음 배우는 동아리원을 가르쳤습니다. 첫 주에는 학교 홈페이지를 열었을 때 브라우저와 서버 사이에 어떤 메시지가 오가는지부터 다뤘습니다.</p>
-    <h2>요청을 읽고 응답을 따라가기</h2><p>첫 주 자료에서 요청과 응답은 서로 다른 장에 있습니다. 요청에서는 브라우저가 어떤 동작을 요구했는지 읽고, 응답에서는 서버가 그 요청을 어떻게 처리했는지 상태 코드로 확인합니다.</p>
-<figure class="lesson"><blockquote>HTTP 요청은 서버에게 특정 동작을 요구하는 메시지</blockquote><figcaption>직접 준비한 첫 주 수업자료 11장. 13장에서는 같은 통신을 서버의 응답 쪽에서 살펴봅니다.</figcaption></figure>
-<p>이 흐름을 먼저 익히고 나서 브라우저가 스크립트를 실행하는 경우와 사용자 모르게 요청을 보내는 경우를 다뤘습니다. 각각 XSS와 CSRF 수업으로 이어지는 내용입니다.</p>
+    <h1 id="case-title">MJSEC 웹 보안 첫 수업</h1>
+
+    <p class="case-summary">명지대학교 보안 동아리 MJSEC에서 학습부장과 웹해킹 멘토를 맡았습니다. 첫 주에는 신입 부원들과 학교 홈페이지를 열고 브라우저와 서버가 주고받는 HTTP 메시지를 읽었습니다.</p>
+    <h2>같은 페이지를 두 번 읽기</h2>
+    <p>먼저 브라우저가 어떤 주소로 무엇을 요청했는지 살펴봤습니다. 이어서 서버가 돌려준 응답의 첫 줄을 읽고 요청이 어떻게 처리됐는지 확인했습니다.</p>
+    <figure class="lesson">
+      <blockquote>HTTP 요청은 서버에게 특정 동작을 요구하는 메시지</blockquote>
+      <figcaption>첫 주 교안 11장. 13장부터 서버 응답을 다룹니다.</figcaption>
+    </figure>
+    <h2>페이지가 열리지 않을 때</h2>
+    <p>브라우저 화면만 보면 주소를 잘못 입력했을 때나 접근 권한이 없을 때나 원하는 페이지가 보이지 않습니다. 교안 15장에서는 서버가 보내는 상태 코드가 각각 어떤 뜻인지 비교했습니다.</p>
+    <figure>
+      <table class="results" aria-label="첫 주 교안의 HTTP 상태 코드 예시">
+        <thead><tr><th scope="col">상태 코드</th><th scope="col">교안에서 든 예</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">200 OK</th><td>요청을 성공적으로 처리했습니다.</td></tr>
+          <tr><th scope="row">403 Forbidden</th><td>요청한 내용에 접근할 권한이 없습니다.</td></tr>
+          <tr><th scope="row">404 Not Found</th><td>요청한 자료를 찾을 수 없습니다.</td></tr>
+        </tbody>
+      </table>
+      <figcaption>첫 주 교안 15장의 예시 세 가지를 간추렸습니다.</figcaption>
+    </figure>
+    <p>그다음에는 브라우저가 어떤 스크립트를 실행하는지, 사용자가 의도하지 않은 요청을 보낼 수 있는지 살펴보며 XSS와 CSRF 수업으로 이어갔습니다.</p>
   </article>
 </main></body></html>

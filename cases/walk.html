@@ -7,15 +7,22 @@
   <link rel="stylesheet" href="../assets/portfolio.css">
 </head>
 <body><main class="standalone">
-  <a class="back" href="../index.html#work">포트폴리오로 돌아가기</a>
+  <a class="back" href="../index.html#walk">포트폴리오로 돌아가기</a>
   <article class="case-story">
     <p class="meta">멋쟁이사자처럼 중앙해커톤 <time>2026년 7월부터 8월</time></p>
     <h1 id="case-title">산책하개</h1>
-    <p class="case-summary">반려견과 어디로, 얼마나 오래 걸을지 추천하는 서비스입니다. 닭강정 팀에서 날씨와 대기질 데이터를 받아 산책 시간과 주의사항을 계산하는 부분을 수정했습니다.</p>
-    <h2>측정소가 응답하지 않는 날</h2><p>날씨와 대기질을 함께 요청하던 코드에서는 에어코리아가 시간 안에 응답하지 않으면 두 결과를 기다리던 계산 전체가 멈췄습니다. 날씨 응답은 이미 있어도 보호자가 추천을 받을 수 없었습니다.</p>
-<figure class="code-excerpt"><pre><code>getAirQualitySnapshot(origin.lat, origin.lon)
-  .catch(() =&gt; null)</code></pre><figcaption><a href="https://github.com/jiwonnii/dakgangjeong/commit/b67072935cca90fed2cf3dc278f2b091229c465c">커밋 b670729</a>에서 대기질 조회 실패를 처리한 부분.</figcaption></figure>
-<p>대기질 조회가 실패하면 날씨 데이터로 산책 시간 계산을 이어가게 했습니다. 이때 미세먼지 경고는 빠집니다. 그래서 경고가 없는 화면만으로는 공기가 좋은 날과 수치를 받지 못한 날을 구분하기 어렵습니다.</p>
-<p class="sources"><a href="https://github.com/jiwonnii/dakgangjeong">프로젝트 저장소</a></p>
+
+    <p class="case-summary">반려견과 어디로, 얼마나 오래 걸을지 추천하는 서비스입니다. 중앙해커톤에서 닭강정 팀으로 참가해 산책 시간을 계산하는 코드와 GraphHopper 보행 경로 요청을 수정했습니다.</p>
+    <h2>미세먼지 정보를 못 받으면 길도 추천할 수 없을까?</h2>
+    <p>서버는 날씨와 대기질을 동시에 요청합니다. 에어코리아가 제때 응답하지 않으면 대기질 요청이 504 오류로 끝났고, 산책 시간과 경로를 추천하는 API도 502 오류를 반환했습니다. 날씨 정보는 이미 도착한 경우에도 그랬습니다.</p>
+    <figure class="code-excerpt">
+      <pre><code>getAirQualitySnapshot(origin.lat, origin.lon)
+  <strong>.catch(() =&gt; null)</strong></code></pre>
+      <figcaption><a href="https://github.com/jiwonnii/dakgangjeong/commit/b67072935cca90fed2cf3dc278f2b091229c465c">커밋 b670729</a>에서 대기질 조회에만 적용한 예외 처리입니다.</figcaption>
+    </figure>
+    <p>산책 시간은 반려견의 정보와 날씨만으로도 계산할 수 있습니다. 대기질 조회가 실패하면 그 값만 비워 두고, 날씨 정보로 주의사항을 확인한 뒤 산책 시간을 계산하도록 고쳤습니다.</p>
+    <h2>경고가 없다는 말의 두 가지 의미</h2>
+    <p>이렇게 하면 추천은 계속되지만 미세먼지 경고가 빠집니다. 보호자가 보는 화면은 미세먼지 수치가 낮은 날과 아예 측정값을 받지 못한 날이 같아집니다. 다음에 손본다면 측정값이 없는 날에는 ‘대기질 정보 없음’이라고 표시하겠습니다.</p>
+    <p class="sources"><a href="https://github.com/jiwonnii/dakgangjeong">프로젝트 저장소</a></p>
   </article>
 </main></body></html>
