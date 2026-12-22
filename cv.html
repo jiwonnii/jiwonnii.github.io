@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Jiwon Kang’s CV. Web security projects, software development and teaching at Myongji University.">
+  <meta name="description" content="Jiwon Kang’s CV. Web and application security, access control testing and security mentoring at Myongji University.">
   <title>Jiwon Kang | Curriculum Vitae</title>
   <link rel="stylesheet" href="assets/portfolio.css">
 </head>
@@ -11,7 +11,7 @@
   <nav class="cv-nav" lang="ko" aria-label="이력서 메뉴"><a href="index.html">포트폴리오 홈</a><div><a href="cv.pdf" download="Jiwon_Kang_CV.pdf">PDF 내려받기</a><button type="button" onclick="window.print()">인쇄</button></div></nav>
   <header class="cv-header"><h1>Jiwon Kang</h1>
 
-    <p>Backend developer focused on web security. I build APIs for scoring and rewards in security competitions.</p>
+    <p>I study web and application security, with a focus on access control and how applications handle repeated requests.</p>
     <nav aria-label="Profile links"><a href="https://jiwonnii.github.io/">jiwonnii.github.io</a><a href="https://github.com/jiwonnii">GitHub</a><a href="https://www.linkedin.com/in/지원-강-721a38456/">LinkedIn</a></nav>
   </header>
   <section>
@@ -21,31 +21,31 @@
     </article>
   </section>
   <section>
-    <h2>Backend development</h2>
-    <article>
-      <header><h3>MSG CTF 2026</h3><span>Aug–Oct 2026</span></header>
-      <p>I built the Django APIs for a board game played by 75 teams at a security competition. I handled player moves, rewards and King of the Hill scoring for two divisions. <a href="https://msg-ctf.github.io/">Event</a> &nbsp; <a href="https://msg-ctf.github.io/platform.html#contributors">Team roles</a></p>
-      <p>To keep retries from consuming another die roll, I stored the request key and original response in PostgreSQL. I tested that repeat submissions could not earn a second reward, even after the Redis cache expired.</p>
-      <p>I removed unnecessary row locks from board reads and combined database queries. In a local load test with 1,000 simultaneous requests, p95 latency for the board state endpoint fell from 19.0 to 8.1 seconds. <a href="https://github.com/MSG-CTF/msg-backend/pull/94">Test results</a></p>
-    </article>
-    <article>
-      <header><h3>Sanchaekhagae <span lang="ko">(산책하개)</span></h3><span>Jul–Aug 2026</span></header>
-      <p>Our hackathon team built a route planner for dog owners. An air quality API timeout blocked all recommendations. I changed the TypeScript backend to calculate walk duration from the weather and dog profile when air quality data was unavailable. <a href="https://github.com/jiwonnii/dakgangjeong/commit/b67072935cca90fed2cf3dc278f2b091229c465c">Code change</a></p>
-    </article>
-  </section>
-  <section>
-    <h2>Web security and teaching</h2>
+    <h2>Web application security and teaching</h2>
     <article>
       <header><h3>HSPACEMall</h3><span>2026</span></header>
-      <p>In a joint security assessment of a practice storefront, I checked whether the server verified order ownership before returning details to a signed-in shopper. I wrote a six-page analysis and helped compile the team report. <a href="assets/hspacemall-jiwon-kang.pdf">Report (PDF, Korean)</a></p>
+      <p>I compared order responses in a practice storefront to test whether the server checked ownership. I documented the access control issue and compiled our team’s 10 findings, including five rated critical. <a href="assets/hspacemall-jiwon-kang.pdf">My report</a> and <a href="assets/hspacemall-team-summary.pdf">team summary</a> (PDFs in Korean).</p>
     </article>
     <article>
       <header><h3>MJSEC web security mentoring</h3><span>2026</span></header>
-      <p>As education lead for Myongji’s security club, I taught new members to read HTTP requests and responses using our university website. We later covered cross-site scripting and cross-site request forgery. <a href="https://jiwonnii.github.io/#mentor">First lesson</a></p>
+      <p>As education lead for Myongji’s security club, I taught new members to read HTTP requests and responses using our university website. We later covered cross-site scripting and cross-site request forgery. <a href="https://jiwonnii.github.io/cases/mentor.html">First lesson</a></p>
+    </article>
+  </section>
+  <section>
+    <h2>Competition platform security</h2>
+    <article>
+      <header><h3>MSG CTF 2026</h3><span>Aug–Oct 2026</span></header>
+      <p>I built board and reward APIs for a 75-team security competition. I scoped each King of the Hill token to a team and a challenge so it could not be reused at another control point. <a href="https://msg-ctf.github.io/">Event</a> &nbsp; <a href="https://msg-ctf.github.io/platform.html#contributors">Team roles</a></p>
+      <p>To keep retries from consuming another die roll, I stored the request key and original response in PostgreSQL. I tested that repeat submissions could not earn a second reward, even after the Redis cache expired.</p>
+      <p>I removed unnecessary row locks from board reads and combined database queries. In a local load test with 1,000 simultaneous requests, p95 latency for the board state endpoint fell from 19.0 to 8.1 seconds. <a href="https://github.com/MSG-CTF/msg-backend/pull/94">Test results</a></p>
     </article>
   </section>
   <section>
     <h2>Other projects</h2>
+    <article>
+      <header><h3>Sanchaekhagae <span lang="ko">(산책하개)</span></h3><span>Jul–Aug 2026</span></header>
+      <p>Our hackathon team built a route planner for dog owners. An air quality API timeout blocked all recommendations. I changed the TypeScript backend to calculate walk duration from the weather and dog profile when air quality data was unavailable. <a href="https://github.com/jiwonnii/dakgangjeong/commit/b67072935cca90fed2cf3dc278f2b091229c465c">Code change</a></p>
+    </article>
     <article>
       <header><h3>Sync.day</h3><span>2026</span></header>
       <p>Students share photos to find someone on another campus who spent the day in a similar way. I used AI to identify shared details such as location and time of day and turn them into a conversation starter. <a href="https://jiwonnii.github.io/#sync">Example match</a></p>

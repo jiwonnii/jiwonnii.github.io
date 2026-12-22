@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="강지원의 백엔드 개발과 웹 보안 포트폴리오. MSG CTF의 보드 API와 보상 처리, 거점 점령전 채점, 명지대학교 MJSEC 멘토링 기록입니다.">
-  <title>강지원 | 백엔드 개발과 웹 보안</title>
+  <meta name="description" content="강지원의 웹 보안과 애플리케이션 보안 포트폴리오. HSPACEMall 주문 조회 권한 점검, MJSEC 웹 보안 멘토링, MSG CTF의 토큰 검증과 중복 보상 방지 경험을 소개합니다.">
+  <title>강지원 | 웹 보안과 애플리케이션 보안</title>
   <link rel="alternate" hreflang="ko" href="index.html">
   <link rel="alternate" hreflang="en" href="en.html">
-  <link rel="stylesheet" href="assets/home.css?v=walk2">
+  <link rel="stylesheet" href="assets/home.css?v=security1">
   <script defer src="assets/portfolio.js"></script>
 </head>
 <body id="top">
@@ -15,110 +15,25 @@
 <header class="wrap header">
   <a href="#top" class="brand">jiwonnii</a>
   <nav aria-label="주요 메뉴">
+    <a href="#activities">보안 활동</a>
     <a href="#projects">프로젝트</a>
-    <a href="#activities">보안과 교육</a>
     <a href="cv.html">CV</a>
   </nav>
   <div class="locale"><a lang="ko" href="index.html" aria-current="page">KO</a><a lang="en" href="en.html">EN</a></div>
 </header>
 <main id="main">
   <section class="wrap hero" aria-labelledby="who">
-    <p class="role">백엔드 개발자</p>
+    <p class="role">웹 보안 · 애플리케이션 보안</p>
     <h1 id="who">강지원 <span lang="en">Jiwon Kang</span></h1>
-    <p class="intro">명지대학교 정보통신공학과에서 웹 보안을 공부합니다.<br>MSG CTF에서는 같은 요청을 다시 보내도 보상이 중복되지 않도록 보드와 보상 API를 만들었습니다.</p>
+    <p class="intro">명지대학교 정보통신공학과에서 웹 보안을 공부합니다.<br>로그인한 사용자가 어떤 데이터에 접근할 수 있는지, 같은 요청을 다시 보내면 서버가 어떻게 처리하는지 살펴봅니다.</p>
     <div class="contact links">
       <a href="https://github.com/jiwonnii">GitHub</a>
       <a href="https://www.linkedin.com/in/지원-강-721a38456/">LinkedIn</a>
       <a href="cv.pdf" download="Jiwon_Kang_CV.pdf">영문 CV 내려받기 (PDF)</a>
     </div>
   </section>
-  <section id="projects" class="wrap" aria-labelledby="work-title">
-    <div class="section-top">
-      <h2 id="work-title">대표 프로젝트</h2>
-      <nav class="choices" aria-label="프로젝트 선택">
-        <a href="#msg">MSG CTF</a>
-        <a href="#walk">산책하개</a>
-        <a href="#sync">Sync.day</a>
-      </nav>
-    </div>
-    <article id="msg" class="project">
-      <div class="pair">
-        <div>
-          <p class="meta">2026년 11월 8일 대회<span>백엔드 개발</span></p>
-          <h3>MSG CTF 2026</h3>
-          <p>75팀 150명이 12시간 동안 참가한 보드게임형 해킹 대회입니다. 주사위를 굴려 도착한 칸에서 보안 문제를 풀면 점수와 보상을 받습니다.</p>
-          <p>저는 Django로 팀별 보드 상태를 조회하고 주사위와 보상을 처리하는 API를 개발했습니다. 여섯 거점을 두고 겨루는 거점 점령전(KOTH)에서는 트랙별 채점을 맡았습니다.</p>
-          <div class="links"><a href="https://msg-ctf.github.io/">MSG CTF 대회 기록</a><a href="https://msg-ctf.github.io/platform.html#contributors">팀 기여 기록</a><a href="https://github.com/MSG-CTF/msg-backend">백엔드 저장소</a></div>
-        </div>
-        <figure>
-          <div class="gallery">
-            <a class="zoom" href="assets/msg-poster.png?v=f252eb5"><img src="assets/msg-poster.png?v=f252eb5" width="2246" height="3174" alt="MSG CTF 2026 공식 포스터, 11월 8일 교원 챌린지 홀"></a>
-            <div><a class="zoom" href="assets/msg-board.png" data-original="board"><img src="assets/msg-board.png" width="696" height="705" alt="주사위와 팀의 말이 놓인 원형 참가자 보드"></a>
-            <a class="zoom" href="assets/msg-koth.webp"><img src="assets/msg-koth.webp" width="1164" height="528" alt="여섯 문제에 대응하는 거점 점령전 지도"></a></div>
-          </div>
-          <figcaption class="links"><a href="assets/msg-poster.png?v=f252eb5">공식 포스터</a><a href="https://msg-ctf.github.io/platform.html#platform">참가자 보드 영상</a><a href="https://msg-ctf.github.io/#photos">대회 현장 사진</a></figcaption>
-        </figure>
-      </div>
-      <section class="engineering" aria-label="백엔드 구현과 검증">
-        <div class="metrics">
-          <div>
-            <h4>보드 조회 시간을 줄인 방법</h4>
-            <p>팀의 현재 위치만 읽을 때도 서버가 보드 상태를 잠그고 있었습니다. 상태를 새로 만들거나 주사위를 충전할 때만 잠금을 걸고, 문제 완료 여부와 카드 보유 여부를 한 번에 조회하도록 바꿨습니다.</p>
-            <p>로컬에서 각 API에 1,000명이 동시에 한 번씩 요청했습니다. 세 API를 합친 3,000건 중 실패한 요청은 없었습니다.</p>
-          </div>
-          <figure>
-            <table>
-              <caption>응답 시간 p95</caption>
-              <thead><tr><th scope="col">조회 대상</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">내 보드</th><td>19.0초</td><td>8.1초</td></tr>
-                <tr><th scope="row">현재 칸</th><td>10.0초</td><td>5.1초</td></tr>
-                <tr><th scope="row">주사위 상태</th><td>11.0초</td><td>6.3초</td></tr>
-              </tbody>
-            </table>
-            <figcaption>로컬 Docker 환경, 2 vCPU　<a href="https://github.com/MSG-CTF/msg-backend/pull/94">측정 기록</a></figcaption>
-          </figure>
-        </div>
-        <div class="decisions">
-          <div>
-            <h4>응답이 끊겨도 주사위는 한 번만</h4>
-            <p>주사위를 굴린 직후 연결이 끊기면 참가자는 같은 요청을 다시 보낼 수 있습니다. 요청 키와 첫 응답을 PostgreSQL에 함께 저장해 Redis 캐시가 만료돼도 첫 결과를 돌려주도록 했습니다. 같은 정답을 다시 제출해도 보상이 한 번만 나가는지 테스트했습니다.</p>
-          </div>
-          <div>
-            <h4>거점과 트랙을 구분한 채점</h4>
-            <p>한 거점에서 받은 팀 토큰이 다른 거점에서도 통과해, 팀과 문제의 조합마다 토큰을 발급하도록 고쳤습니다. 점수는 내부와 외부 트랙별로 순위를 따로 계산하고, 같은 시간대에 두 번 지급되지 않는지 검증했습니다.</p>
-          </div>
-        </div>
-      </section>
-    </article>
-    <article id="walk" class="project">
-      <div class="pair">
-        <div>
-          <p class="meta">2026년 7~8월<span>멋쟁이사자처럼 중앙해커톤</span></p>
-          <h3>산책하개</h3>
-          <p>반려견의 특성과 날씨를 바탕으로 산책 시간과 코스를 추천합니다. 날씨와 대기질을 동시에 요청했는데, 미세먼지 측정값이 늦게 오면 경로 추천까지 멈췄습니다.</p>
-          <p>TypeScript로 작성한 서버에서 대기질 요청의 오류만 따로 처리했습니다. 날씨와 반려견 정보만으로 산책 시간을 계산하고, GraphHopper 클라우드에 맞춰 보행 경로 요청을 수정했습니다.</p>
-          <p>다만 측정값을 받지 못한 날에도 미세먼지 경고가 사라집니다. 다시 손본다면 공기가 좋은 날과 구분해 ‘대기질 정보 없음’으로 표시하겠습니다.</p>
-          <div class="links"><a href="assets/walk-slide.html">발표 화면</a><a data-original="walkGuide" hidden>기술 설명서 (PDF)</a><a href="https://github.com/jiwonnii/dakgangjeong/commit/b67072935cca90fed2cf3dc278f2b091229c465c">수정 커밋</a></div>
-        </div>
-        <figure><a class="zoom walk-slide" href="assets/walk-slide.html"><img src="assets/walk-route.png" width="1428" height="825" alt="산책 후보 12개에서 세 코스를 고르는 화면"></a><figcaption>후보 12개에서 추천 코스 3개를 고르는 과정과 앱 화면</figcaption></figure>
-      </div>
-    </article>
-    <article id="sync" class="project">
-      <div class="pair">
-        <div>
-          <p class="meta">2026<span>명지톤</span></p>
-          <h3>Sync.day</h3>
-          <p>명지대 두 캠퍼스 학생들이 일상 사진을 올리면 비슷한 하루를 보낸 사람을 찾아줍니다. 팀원이 유사도 점수를 계산하고, 저는 사진에서 장소와 시간대, 분위기를 읽어 두 사람이 대화를 시작할 만한 공통점을 한 문장으로 만들었습니다.</p>
-          <p>발표 자료를 다시 보니 길고양이를 봤다는 설명 위에 식탁 사진이 있었습니다. 다음에는 설명의 근거가 된 사진을 먼저 보여주고 싶습니다.</p>
-          <div class="links"><a href="assets/sync-slide.png" data-original="syncPDF" data-label="발표 자료 (PDF)">발표 슬라이드</a><a data-original="syncPPT" hidden>5분 발표 원본 (PPTX)</a><a href="assets/sync-card.webp">결과 카드 확대</a></div>
-        </div>
-        <figure><a class="zoom" href="assets/sync-slide.png" data-original="syncPDF" data-page="7"><img src="assets/sync-slide.png" width="1441" height="810" alt="유사도 51%와 공통점을 설명한 명지톤 발표 화면"></a><figcaption>발표 자료 7쪽에 담긴 매칭 결과와 AI 설명</figcaption></figure>
-      </div>
-    </article>
-  </section>
   <section class="wrap activities" id="activities" aria-labelledby="security-title">
-    <h2 id="security-title">웹 보안과 교육</h2>
+    <h2 id="security-title">웹 보안 점검과 교육</h2>
     <article id="hspace" class="pair">
       <div>
         <p class="meta">2026<span>동아리 연합 모의 보안 점검</span></p>
@@ -147,6 +62,91 @@
         <div class="links"><a data-original="mentor" hidden>1주차 교안 (PPTX)</a><a href="assets/mjsec-http.png">수업 그림 확대</a></div>
       </div>
       <figure><a class="zoom" href="assets/mjsec-http.png"><img src="assets/mjsec-http.png" width="1478" height="801" alt="브라우저와 웹 서버 사이의 HTTP 요청과 응답"></a><figcaption>1주차 교안 5장에 사용한 클라이언트와 서버의 통신 그림</figcaption></figure>
+    </article>
+  </section>
+  <section id="projects" class="wrap" aria-labelledby="work-title">
+    <div class="section-top">
+      <h2 id="work-title">대표 프로젝트</h2>
+      <nav class="choices" aria-label="프로젝트 선택">
+        <a href="#msg">MSG CTF</a>
+        <a href="#walk">산책하개</a>
+        <a href="#sync">Sync.day</a>
+      </nav>
+    </div>
+    <article id="msg" class="project">
+      <div class="pair">
+        <div>
+          <p class="meta">2026년 11월 8일 대회<span>보드 API와 거점 점령전 채점</span></p>
+          <h3>MSG CTF 2026</h3>
+          <p>75팀 150명이 12시간 동안 참가한 보드게임형 해킹 대회입니다. 주사위를 굴려 도착한 칸에서 보안 문제를 풀면 점수와 보상을 받습니다.</p>
+          <p>저는 Django로 팀별 보드 상태를 조회하고 주사위와 보상을 처리하는 API를 개발했습니다. 여섯 거점을 두고 겨루는 거점 점령전(KOTH)에서는 트랙별 채점을 맡았습니다.</p>
+          <div class="links"><a href="https://msg-ctf.github.io/">MSG CTF 대회 기록</a><a href="https://msg-ctf.github.io/platform.html#contributors">팀 기여 기록</a><a href="https://github.com/MSG-CTF/msg-backend">백엔드 저장소</a></div>
+        </div>
+        <figure>
+          <div class="gallery">
+            <a class="zoom" href="assets/msg-poster.png?v=f252eb5"><img src="assets/msg-poster.png?v=f252eb5" width="2246" height="3174" alt="MSG CTF 2026 공식 포스터, 11월 8일 교원 챌린지 홀"></a>
+            <div><a class="zoom" href="assets/msg-board.png" data-original="board"><img src="assets/msg-board.png" width="696" height="705" alt="주사위와 팀의 말이 놓인 원형 참가자 보드"></a>
+            <a class="zoom" href="assets/msg-koth.webp"><img src="assets/msg-koth.webp" width="1164" height="528" alt="여섯 문제에 대응하는 거점 점령전 지도"></a></div>
+          </div>
+          <figcaption class="links"><a href="assets/msg-poster.png?v=f252eb5">공식 포스터</a><a href="https://msg-ctf.github.io/platform.html#platform">참가자 보드 영상</a><a href="https://msg-ctf.github.io/#photos">대회 현장 사진</a></figcaption>
+        </figure>
+      </div>
+      <section class="engineering" aria-label="토큰 검증과 보상 처리">
+        <div class="decisions">
+          <div>
+            <h4>응답이 끊겨도 주사위는 한 번만</h4>
+            <p>주사위를 굴린 직후 연결이 끊기면 참가자는 같은 요청을 다시 보낼 수 있습니다. 요청 키와 첫 응답을 PostgreSQL에 함께 저장해 Redis 캐시가 만료돼도 첫 결과를 돌려주도록 했습니다. 같은 정답을 다시 제출해도 보상이 한 번만 나가는지 테스트했습니다.</p>
+          </div>
+          <div>
+            <h4>거점마다 달라야 하는 토큰</h4>
+            <p>한 거점에서 받은 팀 토큰이 다른 거점에서도 통과해, 팀과 문제의 조합마다 토큰을 발급하도록 고쳤습니다. 점수는 내부와 외부 트랙별로 순위를 따로 계산하고, 같은 시간대에 두 번 지급되지 않는지 검증했습니다.</p>
+          </div>
+        </div>
+        <div class="metrics">
+          <div>
+            <h4>보드 조회 시간을 줄인 방법</h4>
+            <p>팀의 현재 위치만 읽을 때도 서버가 보드 상태를 잠그고 있었습니다. 상태를 새로 만들거나 주사위를 충전할 때만 잠금을 걸고, 문제 완료 여부와 카드 보유 여부를 한 번에 조회하도록 바꿨습니다.</p>
+            <p>로컬에서 각 API에 1,000명이 동시에 한 번씩 요청했습니다. 세 API를 합친 3,000건 중 실패한 요청은 없었습니다.</p>
+          </div>
+          <figure>
+            <table>
+              <caption>응답 시간 p95</caption>
+              <thead><tr><th scope="col">조회 대상</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">내 보드</th><td>19.0초</td><td>8.1초</td></tr>
+                <tr><th scope="row">현재 칸</th><td>10.0초</td><td>5.1초</td></tr>
+                <tr><th scope="row">주사위 상태</th><td>11.0초</td><td>6.3초</td></tr>
+              </tbody>
+            </table>
+            <figcaption>로컬 Docker 환경, 2 vCPU　<a href="https://github.com/MSG-CTF/msg-backend/pull/94">측정 기록</a></figcaption>
+          </figure>
+        </div>
+      </section>
+    </article>
+    <article id="walk" class="project">
+      <div class="pair">
+        <div>
+          <p class="meta">2026년 7~8월<span>멋쟁이사자처럼 중앙해커톤</span></p>
+          <h3>산책하개</h3>
+          <p>반려견의 특성과 날씨를 바탕으로 산책 시간과 코스를 추천합니다. 날씨와 대기질을 동시에 요청했는데, 미세먼지 측정값이 늦게 오면 경로 추천까지 멈췄습니다.</p>
+          <p>TypeScript로 작성한 서버에서 대기질 요청의 오류만 따로 처리했습니다. 날씨와 반려견 정보만으로 산책 시간을 계산하고, GraphHopper 클라우드에 맞춰 보행 경로 요청을 수정했습니다.</p>
+          <p>다만 측정값을 받지 못한 날에도 미세먼지 경고가 사라집니다. 다시 손본다면 공기가 좋은 날과 구분해 ‘대기질 정보 없음’으로 표시하겠습니다.</p>
+          <div class="links"><a href="assets/walk-slide.html">발표 화면</a><a data-original="walkGuide" hidden>기술 설명서 (PDF)</a><a href="https://github.com/jiwonnii/dakgangjeong/commit/b67072935cca90fed2cf3dc278f2b091229c465c">수정 커밋</a></div>
+        </div>
+        <figure><a class="zoom walk-slide" href="assets/walk-slide.html"><img src="assets/walk-route.png" width="1428" height="825" alt="산책 후보 12개에서 세 코스를 고르는 화면"></a><figcaption>후보 12개에서 추천 코스 3개를 고르는 과정과 앱 화면</figcaption></figure>
+      </div>
+    </article>
+    <article id="sync" class="project">
+      <div class="pair">
+        <div>
+          <p class="meta">2026<span>명지톤</span></p>
+          <h3>Sync.day</h3>
+          <p>명지대 두 캠퍼스 학생들이 일상 사진을 올리면 비슷한 하루를 보낸 사람을 찾아줍니다. 팀원이 유사도 점수를 계산하고, 저는 사진에서 장소와 시간대, 분위기를 읽어 두 사람이 대화를 시작할 만한 공통점을 한 문장으로 만들었습니다.</p>
+          <p>발표 자료를 다시 보니 길고양이를 봤다는 설명 위에 식탁 사진이 있었습니다. 다음에는 설명의 근거가 된 사진을 먼저 보여주고 싶습니다.</p>
+          <div class="links"><a href="assets/sync-slide.png" data-original="syncPDF" data-label="발표 자료 (PDF)">발표 슬라이드</a><a data-original="syncPPT" hidden>5분 발표 원본 (PPTX)</a><a href="assets/sync-card.webp">결과 카드 확대</a></div>
+        </div>
+        <figure><a class="zoom" href="assets/sync-slide.png" data-original="syncPDF" data-page="7"><img src="assets/sync-slide.png" width="1441" height="810" alt="유사도 51%와 공통점을 설명한 명지톤 발표 화면"></a><figcaption>발표 자료 7쪽에 담긴 매칭 결과와 AI 설명</figcaption></figure>
+      </div>
     </article>
   </section>
 </main>
