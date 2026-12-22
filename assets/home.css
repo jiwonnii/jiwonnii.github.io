@@ -126,3 +126,27 @@ footer { padding-bottom: 2.8rem; font-weight: 560; }
   .project, .activities article { margin-top: 2rem; }
   .pair, .decisions, .metrics { break-inside:avoid; }
 }
+
+/* Keep the capture's dark outer margins outside the slide on both pages. */
+.walk-slide {
+  position: relative;
+  display: block;
+  aspect-ratio: 1396 / 782;
+  overflow: hidden;
+  border-radius: 2% / 3.57%;
+}
+.walk-slide img {
+  position: absolute;
+  max-width: none;
+  width: calc(100% * 1428 / 1396);
+  left: calc(-100% * 10 / 1396);
+  top: calc(-100% * 10 / 782);
+}
+.slide-viewer {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2vw;
+}
+.slide-viewer .walk-slide { width: min(96vw, 164vh, 1396px); }
